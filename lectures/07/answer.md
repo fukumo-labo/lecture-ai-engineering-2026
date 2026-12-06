@@ -155,6 +155,8 @@
 <!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
-- 片付けの状況：後で行う（予定の時期：提出後、2026-12-07 中）
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+- 片付けの状況：完了（2026-12-06。`terraform plan -destroy` で `Plan: 0 to add, 0 to change, 36 to destroy.` を確かめてから実行）
+- `terraform destroy` の最後の行：Destroy complete! Resources: 36 destroyed.
+- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：バケット simplechat-tfstate-<ACCOUNT_ID>-us-east-1 を削除しました。
+  - 手元の Mac（macOS の bash）では、`delete-state-bucket.sh` が state の確認までは進んだものの、版を消す `aws s3api list-object-versions --query "{Objects: ...}"` の部分で引用符が崩れて `Bad value for --query` になり、何も消さずに止まった。同じ手順（全ての版 9 件と削除マーカー 4 件を消してからバケットを削除し、`backend.hcl` を消す）を、`--query` を一重引用符の変数に入れて手で実行した
+  - 削除後に CLI で確認：`simplechat` で始まる S3 バケット・Lambda・CloudWatch Logs のロググループ、CloudFront、API Gateway、Cognito のユーザープール、Secrets Manager のシークレットは、どれも 0 件
